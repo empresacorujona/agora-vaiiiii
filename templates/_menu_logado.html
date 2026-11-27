@@ -16,7 +16,11 @@
       <a href="{{ url_for('hospital.paciente') }}">Minha conta e consultas</a>
       <a href="{{ url_for('doacoes.pagina_doacoes') }}">Doações</a>
       <a href="{{ url_for('sobrenos') }}">Sobre nós</a>
-      <a class="menu-conta-sair" href="{{ url_for('auth.logout') }}">Sair</a>
+      <a
+        class="menu-conta-sair"
+        href="{{ url_for('auth.logout') }}"
+        onclick="return confirm('Deseja realmente sair da sua conta?')"
+      >Sair</a>
     </nav>
   </details>
 {% endif %}

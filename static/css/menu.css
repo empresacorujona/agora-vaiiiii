@@ -10,15 +10,20 @@
 .menu-conta summary {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 11px 14px;
-  border: 1px solid #d8e6de;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 5px 18px #102d201f;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
-  font-weight: 700;
   list-style: none;
+  transition: transform 180ms ease;
+}
+
+.menu-conta summary:active {
+  transform: scale(0.9);
 }
 
 .menu-conta summary::-webkit-details-marker {
@@ -32,16 +37,52 @@
 }
 
 .menu-hamburguer {
-  display: grid;
-  gap: 4px;
+  position: relative;
+  display: block;
   width: 20px;
+  height: 18px;
+}
+
+.menu-texto {
+  display: none;
 }
 
 .menu-hamburguer i {
+  position: absolute;
+  left: 0;
   width: 20px;
   height: 2px;
   border-radius: 2px;
   background: #2d7f62;
+  box-shadow: 0 0 0 1px #fff, 0 1px 3px #102d20;
+  transition: top 220ms ease, transform 220ms ease, opacity 160ms ease;
+}
+
+.menu-hamburguer i:nth-child(1) {
+  top: 2px;
+}
+
+.menu-hamburguer i:nth-child(2) {
+  top: 8px;
+}
+
+.menu-hamburguer i:nth-child(3) {
+  top: 14px;
+}
+
+.menu-conta[open] .menu-hamburguer i:nth-child(1) {
+  top: 8px;
+  transform: rotate(45deg);
+}
+
+.menu-conta[open] .menu-hamburguer i:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+
+.menu-conta[open] .menu-hamburguer i:nth-child(3) {
+  top: 8px;
+  transform: rotate(-45deg);
 }
 
 .menu-conta-painel {
@@ -56,6 +97,11 @@
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 12px 30px #102d2026;
+  transform-origin: top right;
+}
+
+.menu-conta[open] .menu-conta-painel {
+  animation: menu-entrar 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .menu-conta-painel a {
@@ -64,6 +110,34 @@
   color: #244536;
   font-size: 14px;
   text-decoration: none;
+  animation: item-entrar 260ms ease both;
+}
+
+.menu-conta-painel a:nth-of-type(1) { animation-delay: 25ms; }
+.menu-conta-painel a:nth-of-type(2) { animation-delay: 45ms; }
+.menu-conta-painel a:nth-of-type(3) { animation-delay: 65ms; }
+.menu-conta-painel a:nth-of-type(4) { animation-delay: 85ms; }
+.menu-conta-painel a:nth-of-type(5) { animation-delay: 105ms; }
+.menu-conta-painel a:nth-of-type(6) { animation-delay: 125ms; }
+
+@keyframes menu-entrar {
+  from { opacity: 0; transform: translateY(-7px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes item-entrar {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-conta summary,
+  .menu-hamburguer i,
+  .menu-conta[open] .menu-conta-painel,
+  .menu-conta-painel a {
+    animation: none;
+    transition: none;
+  }
 }
 
 .menu-conta-painel a:hover {
@@ -98,10 +172,7 @@
   }
 
   .menu-conta summary {
-    padding: 10px 12px;
-  }
-
-  .menu-texto {
-    font-size: 14px;
+    width: 44px;
+    height: 44px;
   }
 }

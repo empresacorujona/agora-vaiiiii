@@ -17,7 +17,7 @@ from datetime import date
 import re
 from sqlalchemy.exc import IntegrityError
 
-from services.geolocalizacao import obter_localizacao
+from math import asin, cos, radians, sin, sqrt
 
 from models import (
     db,
@@ -31,55 +31,58 @@ hospital_bp = Blueprint(
 )
 
 
-@hospital_bp.route("/hospitais")
+@hospital_bp.route("/hospitais", methods=["GET", "POST"])
 def hospitais():
 
     if "usuario_id" not in session:
         return redirect("/login")
 
-    ip = request.remote_addr
-
-    localizacao = obter_localizacao(ip)
-
-    if localizacao:
-
-        latitude = localizacao["latitude"]
-        longitude = localizacao["longitude"]
-
-    else:
-
-        flash("Não conseguimos localizar sua região pelo IP; os resultados serão de São Paulo.", "info")
-
-        latitude = -23.55052
-        longitude = -46.633308
-
-    url = (
-        f"https://nominatim.openstreetmap.org/search?"
-        f"q=hospital"
-        f"&format=jsonv2"
-        f"&limit=20"
-        f"&viewbox="
-        f"{longitude-0.1},{latitude+0.1},"
-        f"{longitude+0.1},{latitude-0.1}"
-        f"&bounded=1"
-    )
-
-    headers = {
-
-        "User-Agent":"OwlConvenial/1.0"
-
-    }
-
+    latitude = longitude = None
     try:
-        resposta = requests.get(url, headers=headers, timeout=10)
-        resposta.raise_for_status()
-        hospitais = resposta.json()
-        if not isinstance(hospitais, list):
-            hospitais = []
-    except (requests.RequestException, ValueError):
-        hospitais = []
-        flash("A busca de hospitais está temporariamente indisponível. Tente novamente.", "warning")
+        latitude = float(request.values.get("latitude", ""))
+        longitude = float(request.values.get("longitude", ""))
+        if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+            latitude = longitude = None
+    except (TypeError, ValueError):
+        pass
 
+    hospitais = []
+    cidade = None
+    if latitude is not None:
+        cidade = "sua localizacao"
+        # Cerca de 5 km em cada direção; resultados ordenados pela distância real.
+        lat_delta = 0.05
+        lon_delta = min(0.05 / max(cos(radians(latitude)), 0.2), 0.25)
+        url = (
+            "https://nominatim.openstreetmap.org/search?"
+            "q=hospital&format=jsonv2&limit=30"
+            f"&viewbox={longitude-lon_delta},{latitude+lat_delta},"
+            f"{longitude+lon_delta},{latitude-lat_delta}&bounded=1"
+        )
+        try:
+            resposta = requests.get(
+                url,
+                headers={"User-Agent": "OwlConvenial/1.0 (busca de hospitais próximos)"},
+                timeout=10,
+            )
+            resposta.raise_for_status()
+            resultados = resposta.json()
+            if isinstance(resultados, list):
+                for hospital in resultados:
+                    try:
+                        h_lat = float(hospital["lat"])
+                        h_lon = float(hospital["lon"])
+                        dlat = radians(h_lat - latitude)
+                        dlon = radians(h_lon - longitude)
+                        a = sin(dlat / 2) ** 2 + cos(radians(latitude)) * cos(radians(h_lat)) * sin(dlon / 2) ** 2
+                        hospital["distancia_km"] = 6371 * 2 * asin(sqrt(a))
+                        hospital["lat"] = h_lat
+                        hospital["lon"] = h_lon
+                    except (KeyError, TypeError, ValueError):
+                        hospital["distancia_km"] = float("inf")
+                hospitais = sorted(resultados, key=lambda h: h["distancia_km"])[:10]
+        except (requests.RequestException, ValueError):
+            flash("A busca de hospitais está temporariamente indisponível. Tente novamente.", "warning")
     consultas = Agendamento.query.filter_by(
 
         usuario_id=session["usuario_id"]
@@ -96,7 +99,8 @@ def hospitais():
 
         hospitais=hospitais,
 
-        cidade=localizacao["cidade"] if localizacao else "São Paulo",
+        cidade=cidade,
+        localizacao_disponivel=latitude is not None,
 
         consultas=consultas,
         hoje=date.today(),
