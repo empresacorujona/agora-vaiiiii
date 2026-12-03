@@ -24,6 +24,7 @@ def _hash_codigo(usuario_id, codigo):
 
 def _iniciar_sessao_usuario(usuario):
     session.clear()
+    session.permanent = True
     session["usuario_id"] = usuario.id
     session["usuario_nome"] = usuario.nome
     session["usuario_email"] = usuario.email
@@ -213,6 +214,7 @@ def cadastro():
         else:
             # Cadastro só com telefone não pode ser validado até existir provedor SMS.
             session.clear()
+            session.permanent = True
             session["usuario_id"] = usuario.id
             session["usuario_nome"] = usuario.nome
             session["usuario_email"] = usuario.email
@@ -285,6 +287,7 @@ def verificar_email_codigo():
         usuario.email_verification_code_attempts = 0
         db.session.commit()
         session.clear()
+        session.permanent = True
         session["usuario_id"] = usuario.id
         session["usuario_nome"] = usuario.nome
         session["usuario_email"] = usuario.email
@@ -372,6 +375,7 @@ def login():
                 flash("Enviamos um código de 6 dígitos para seu e-mail. Ele expira em 10 minutos.", "info")
                 return redirect(url_for("auth.verificar_codigo"))
             session.clear()
+            session.permanent = True
             session["usuario_id"] = usuario.id
             session["usuario_nome"] = usuario.nome
             session["usuario_email"] = usuario.email
@@ -437,6 +441,7 @@ def verificar_codigo():
         usuario.login_code_attempts = 0
         db.session.commit()
         session.clear()
+        session.permanent = True
         session["usuario_id"] = usuario.id
         session["usuario_nome"] = usuario.nome
         session["usuario_email"] = usuario.email

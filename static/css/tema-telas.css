@@ -1,0 +1,474 @@
+/* Identidade visual compartilhada nas telas internas. */
+:root {
+    --verde: #2d7f62;
+    --verde-escuro: #1f4d3f;
+    --verde-claro: #49bb93;
+    --fundo: #edf5f0;
+    --texto: #243b32;
+    --texto-suave: #62736a;
+    --borda: #dce9e1;
+    --sombra: 0 16px 42px rgba(23, 63, 43, .12);
+}
+
+body.page-cadastro,
+body.page-agendamento,
+body.page-agendado,
+body.page-reenviar,
+body.page-verificar-codigo,
+body.page-erro {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #4caf86 0, transparent 34%),
+                linear-gradient(135deg, #1f5d48, #2d7f62 65%, #49bb93);
+    color: var(--texto);
+    font-family: Inter, Arial, sans-serif;
+}
+
+body.page-cadastro .card,
+body.page-agendamento .card,
+body.page-agendado .card,
+body.page-reenviar .card,
+body.page-verificar-codigo .cartao,
+body.page-erro .cartao {
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 24px 64px rgba(9, 43, 32, .28);
+}
+
+body.page-cadastro .card,
+body.page-reenviar .card {
+    max-width: 560px;
+    padding: clamp(24px, 5vw, 42px);
+}
+
+body.page-cadastro .logo,
+body.page-reenviar .logo {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    background: #e8f5ee;
+    color: var(--verde);
+    font-size: 40px;
+}
+
+body.page-cadastro h1,
+body.page-reenviar h1,
+body.page-agendamento h1,
+body.page-agendado h1,
+body.page-verificar-codigo h1,
+body.page-erro h1 {
+    color: var(--verde);
+    font-size: clamp(25px, 5vw, 32px);
+    line-height: 1.2;
+}
+
+body.page-cadastro p,
+body.page-reenviar p,
+body.page-agendamento > .card > p,
+body.page-agendado .mensagem,
+body.page-verificar-codigo p,
+body.page-erro p {
+    color: var(--texto-suave);
+    line-height: 1.65;
+}
+
+body.page-cadastro form,
+body.page-reenviar form,
+body.page-agendamento form,
+body.page-verificar-codigo form {
+    border-radius: 16px;
+    background: #f5faf7;
+    padding: clamp(16px, 4vw, 24px);
+}
+
+body.page-cadastro label,
+body.page-reenviar label,
+body.page-agendamento label,
+body.page-verificar-codigo label {
+    color: #30483d;
+    font-size: 14px;
+}
+
+body.page-cadastro input,
+body.page-cadastro select,
+body.page-reenviar input,
+body.page-agendamento input,
+body.page-agendamento select,
+body.page-verificar-codigo input {
+    min-height: 48px;
+    border: 1px solid #c8ded2;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--texto);
+}
+
+body.page-cadastro button,
+body.page-reenviar button,
+body.page-agendamento button,
+body.page-verificar-codigo .botao,
+body.page-erro .botao,
+body.page-agendado .btn {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--verde);
+    box-shadow: 0 8px 18px rgba(45, 127, 98, .2);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+body.page-cadastro button:hover,
+body.page-reenviar button:hover,
+body.page-agendamento button:hover,
+body.page-verificar-codigo .botao:hover,
+body.page-erro .botao:hover,
+body.page-agendado .btn:hover {
+    transform: translateY(-2px);
+    background: var(--verde-escuro);
+    box-shadow: 0 12px 24px rgba(31, 77, 63, .24);
+}
+
+body.page-cadastro .login,
+body.page-reenviar .login {
+    color: var(--texto-suave);
+}
+
+body.page-cadastro .login a,
+body.page-reenviar .login a,
+body.page-verificar-codigo .link,
+body.page-agendamento .voltar a {
+    color: var(--verde);
+    text-underline-offset: 3px;
+}
+
+body.page-agendamento .card {
+    max-width: 620px;
+    padding: clamp(24px, 5vw, 42px);
+}
+
+body.page-agendamento .hospital {
+    border: 1px solid #c8e4d5;
+    border-radius: 14px;
+    background: #edf7f1;
+    color: var(--verde-escuro);
+}
+
+@media (max-width: 600px) {
+    body.page-agendamento {
+        min-height: 100vh;
+        height: auto;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 72px 12px 24px;
+        overflow-x: hidden;
+    }
+
+    body.page-agendamento .card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 24px 16px;
+    }
+
+    body.page-agendamento form,
+    body.page-agendamento input,
+    body.page-agendamento select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body.page-agendamento input[type="time"] {
+        display: block;
+        min-height: 52px;
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+}
+
+body.page-agendado .card {
+    max-width: 720px;
+    padding: clamp(24px, 5vw, 44px);
+}
+
+body.page-agendado .check {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e5f5ec;
+    color: var(--verde);
+    font-size: 44px;
+}
+
+body.page-agendado .info {
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--verde);
+    border-radius: 12px;
+    background: #f7faf8;
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+body.page-agendado .info strong {
+    color: var(--verde);
+}
+
+body.page-verificar-codigo .cartao,
+body.page-erro .cartao {
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 40px);
+}
+
+body.page-verificar-codigo .email {
+    color: var(--verde-escuro);
+}
+
+body.page-verificar-codigo .mensagens {
+    color: var(--texto);
+}
+
+body.page-erro .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+}
+
+body.page-hospitais,
+body.page-paciente,
+body.page-doacoes,
+body.page-sobre {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Inter, Arial, sans-serif;
+}
+
+body.page-hospitais .container.mt-4 {
+    max-width: 1240px;
+    padding-top: 18px;
+    padding-bottom: 24px;
+}
+
+body.page-hospitais .titulo {
+    color: var(--verde-escuro);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+}
+
+body.page-hospitais .hospital-card,
+body.page-hospitais .card-consulta {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(23, 63, 43, .08) !important;
+}
+
+body.page-hospitais .hospital-card .card-body,
+body.page-hospitais .card-consulta .card-body {
+    padding: 24px;
+}
+
+body.page-hospitais .card-title {
+    color: var(--verde-escuro);
+}
+
+body.page-hospitais .hospital-icon {
+    display: inline-grid;
+    width: 68px;
+    height: 68px;
+    place-items: center;
+    border-radius: 20px;
+    background: #eaf5ef;
+    color: var(--verde);
+}
+
+body.page-hospitais .btn-ciano,
+body.page-hospitais #usar-localizacao {
+    border: 0;
+    border-radius: 11px;
+    background: var(--verde);
+    color: #fff;
+    font-weight: 700;
+}
+
+body.page-hospitais .alert {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+body.page-hospitais .alert-info {
+    background: #eaf5ef;
+    color: var(--verde-escuro);
+}
+
+body.page-hospitais .footer {
+    color: var(--texto-suave);
+}
+
+body.page-paciente .painel-paciente {
+    max-width: 1120px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+body.page-paciente .paciente-header {
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde-claro));
+    box-shadow: var(--sombra);
+}
+
+body.page-paciente .painel-paciente > section:not(.paciente-header) {
+    border: 1px solid var(--borda);
+    box-shadow: 0 10px 28px rgba(23, 63, 43, .07);
+}
+
+body.page-paciente .dado {
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--verde);
+    background: #f7faf8;
+}
+
+body.page-paciente .dado strong {
+    color: var(--verde);
+}
+
+body.page-paciente .consulta-card {
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--verde);
+    background: #f7faf8;
+}
+
+body.page-paciente .consulta-card h3 {
+    color: var(--verde-escuro);
+    overflow-wrap: anywhere;
+}
+
+body.page-paciente .consulta-vazia {
+    background: #edf5f0;
+    color: var(--texto-suave);
+}
+
+body.page-paciente .btn {
+    border: 0;
+    background: var(--verde);
+    font-weight: 700;
+}
+
+body.page-doacoes .topo,
+body.page-doacoes .pagina {
+    max-width: 1080px;
+}
+
+body.page-doacoes .topo strong {
+    color: var(--verde-escuro);
+    font-size: 20px;
+}
+
+body.page-doacoes .topo a,
+body.page-doacoes .botao {
+    border-radius: 12px;
+    background: var(--verde);
+    box-shadow: 0 8px 18px rgba(45, 127, 98, .16);
+}
+
+body.page-doacoes .hero {
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde), var(--verde-claro));
+    box-shadow: var(--sombra);
+}
+
+body.page-doacoes .painel {
+    border: 1px solid var(--borda);
+    box-shadow: 0 10px 28px rgba(23, 63, 43, .07);
+}
+
+body.page-doacoes .painel h2 {
+    color: var(--verde-escuro);
+}
+
+body.page-doacoes .campo input {
+    min-height: 48px;
+}
+
+body.page-doacoes .mensagem {
+    color: var(--texto);
+}
+
+body.page-sobre > header {
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde), var(--verde-claro));
+}
+
+body.page-sobre .membro {
+    align-items: center;
+    border: 1px solid var(--borda);
+    box-shadow: 0 10px 28px rgba(23, 63, 43, .08);
+}
+
+body.page-sobre .texto h2 {
+    color: var(--verde-escuro);
+}
+
+body.page-sobre .foto-perfil {
+    border-color: var(--verde);
+}
+
+body.page-sobre .voltar a {
+    display: inline-block;
+    background: var(--verde);
+    box-shadow: 0 8px 18px rgba(45, 127, 98, .2);
+}
+
+body.page-sobre > footer {
+    border-top-color: var(--borda);
+    color: var(--texto-suave);
+}
+
+@media (max-width: 600px) {
+    body.page-hospitais .container.mt-4 {
+        padding-top: 8px;
+    }
+
+    body.page-paciente .painel-paciente {
+        padding-top: 18px;
+    }
+
+    body.page-doacoes .topo {
+        gap: 12px;
+    }
+
+    body.page-doacoes .topo a {
+        width: 100%;
+        text-align: center;
+    }
+
+    body.page-doacoes .doacao > div:last-child {
+        text-align: left !important;
+    }
+
+    body.page-sobre > header {
+        padding: 38px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-cadastro *,
+    body.page-reenviar *,
+    body.page-agendamento *,
+    body.page-agendado *,
+    body.page-hospitais *,
+    body.page-paciente *,
+    body.page-sobre * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

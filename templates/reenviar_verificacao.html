@@ -4,8 +4,10 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Confirmar e-mail | OwlConvenial</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsivo.css', v=1) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema-telas.css', v=1) }}">
 </head>
-<body>
+<body class="page-reenviar">
   {% include '_mensagens.html' %}
   <main class="card">
     <div class="logo">✉️</div>

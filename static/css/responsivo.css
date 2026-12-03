@@ -1,0 +1,337 @@
+/* Ajustes compartilhados para telas pequenas, médias e grandes. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+    font: inherit;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+/* Páginas com conteúdo longo devem rolar naturalmente em qualquer altura. */
+@media (max-height: 700px) {
+    body:has(> .card),
+    body:has(.cartao),
+    body:has(.login-card) {
+        align-items: start;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        gap: 36px;
+        padding: 48px 28px;
+    }
+
+    .cards {
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .container.mt-4 {
+        width: 100%;
+        max-width: 100%;
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .painel-paciente {
+        width: 100%;
+    }
+
+    .dados-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+
+    .consulta-card,
+    .paciente-header,
+    .painel-paciente section {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .consulta-card form .btn,
+    .botoes .btn {
+        max-width: 100%;
+    }
+
+    .membro {
+        padding: 26px;
+    }
+
+    .container {
+        width: min(100% - 32px, 1200px);
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(> .card),
+    body:has(.cartao),
+    body:has(.login-card) {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 18px 16px;
+    }
+
+    .logo {
+        gap: 10px;
+    }
+
+    .header .logo img {
+        width: 54px;
+    }
+
+    .logo-texto h2 {
+        font-size: clamp(20px, 6vw, 26px);
+    }
+
+    .logo-texto span {
+        font-size: 13px;
+    }
+
+    .acesso-conta {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .acesso-conta .area-paciente {
+        flex: 1 1 130px;
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+    .hero {
+        gap: 24px;
+        padding: 34px 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 8vw, 38px);
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .hero-imagem img {
+        width: min(64vw, 240px);
+    }
+
+    .buttons {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .buttons a {
+        flex: 1 1 100%;
+    }
+
+    .buttons .btn-primary,
+    .buttons .btn-secondary {
+        display: block;
+        padding: 14px 18px;
+        text-align: center;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        margin-bottom: 42px;
+        padding: 0 18px;
+    }
+
+    body:has(> .card) .card {
+        padding: 26px 20px;
+    }
+
+    .apoio-projeto {
+        margin: 0 16px 40px;
+        padding: 24px 20px;
+    }
+
+    .apoio-projeto .btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .como-funciona {
+        padding: 46px 18px;
+    }
+
+    .como-funciona h2 {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+
+    .linha-passos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .passo {
+        padding: 26px 20px;
+    }
+
+    .trust-bar {
+        gap: 16px;
+        padding: 24px 16px;
+    }
+
+    .trust-item {
+        flex: 1 1 140px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    footer {
+        padding: 32px 18px;
+    }
+
+    .container.mt-4 {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .titulo {
+        font-size: clamp(21px, 6vw, 28px);
+        overflow-wrap: anywhere;
+    }
+
+    .hospital-card,
+    .card-consulta {
+        height: auto;
+    }
+
+    .voltar a {
+        display: inline-block;
+        max-width: 100%;
+        padding: 13px 20px;
+    }
+
+    .dados-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .consulta-card p,
+    .dado span {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .painel-paciente section {
+        padding: 22px 18px;
+    }
+
+    .paciente-header {
+        padding: 26px 18px;
+    }
+
+    .paciente-header h1 {
+        font-size: clamp(25px, 7vw, 32px);
+    }
+
+    .membro {
+        gap: 22px;
+        padding: 22px 18px;
+    }
+
+    header h1 {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+
+    .foto-perfil,
+    .placeholder {
+        width: min(60vw, 200px);
+        height: min(60vw, 200px);
+    }
+
+    .check {
+        font-size: 64px;
+    }
+
+    .info {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .btn {
+        max-width: 100%;
+        padding: 13px 20px;
+    }
+
+    .doacao {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cartao,
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .codigo {
+        letter-spacing: clamp(3px, 2vw, 8px);
+    }
+}
+
+@media (max-width: 360px) {
+    .container.mt-4 {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .hero,
+    .cards {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .login-card,
+    .cartao {
+        padding: 22px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

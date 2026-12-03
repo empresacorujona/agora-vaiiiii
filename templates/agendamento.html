@@ -202,9 +202,11 @@
 
     </style>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsivo.css', v=1) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema-telas.css', v=2) }}">
 </head>
 
-<body>
+<body class="page-agendamento">
 {% include '_menu_logado.html' %}
 
 {% include '_mensagens.html' %}
@@ -319,13 +321,17 @@
 
         </label>
 
-        <input
-            type="time"
-            id="hora"
-            name="hora"
-            value="{{ hora }}"
-            required
-        >
+        <select id="hora" name="hora" required>
+            <option value="">Selecione um horário...</option>
+            {% for hora_opcao in range(6, 23) %}
+                {% for minuto in [0, 30] %}
+                    {% set horario_opcao = "%02d:%02d"|format(hora_opcao, minuto) %}
+                    {% if hora_opcao < 22 or minuto == 0 %}
+                        <option value="{{ horario_opcao }}" {% if hora == horario_opcao %}selected{% endif %}>{{ horario_opcao }}</option>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </select>
 
         <button
             type="submit"

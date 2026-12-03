@@ -159,7 +159,8 @@ def agendar():
         data_consulta = None
     horario_valido = bool(re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", hora))
     horario_passado = bool(data_consulta == date.today() and horario_valido and hora <= datetime.now().strftime("%H:%M"))
-    if not hospital or len(hospital) > 300 or especialidade not in especialidades or not data_consulta or data_consulta < date.today() or not horario_valido or horario_passado:
+    horario_fora_do_limite = horario_valido and hora > "22:00"
+    if not hospital or len(hospital) > 300 or especialidade not in especialidades or not data_consulta or data_consulta < date.today() or not horario_valido or horario_fora_do_limite or horario_passado:
         flash("Confira hospital, especialidade, data futura e horário válido.", "danger")
         return redirect(url_for("hospital.tela_agendamento", hospital=hospital, especialidade=especialidade, data=data, hora=hora))
 

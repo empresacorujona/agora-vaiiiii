@@ -1,0 +1,11 @@
+# 24 CONSIDERAÇÕES FINAIS
+
+O estudo descreveu o OwlConvenial como uma aplicação Flask que integra cadastro, busca geográfica, registro e acompanhamento pessoal de solicitações, além de uma área de doações preparada para serviço externo. O sistema apresenta fundamentos técnicos úteis para um protótipo: modelos relacionais, validação no servidor, hash de senha, proteção CSRF e tratamento de algumas respostas externas. A implementação demonstra como uma interface pode organizar etapas que hoje podem ocorrer em canais distintos.
+
+A questão central recebe resposta delimitada: uma aplicação pode apoiar descoberta e organização de uma intenção, desde que explique claramente o que registrou e o que ainda depende da instituição. Como o protótipo não consulta agenda nem encaminha a solicitação ao hospital, não se pode afirmar que ele marca consultas ou melhora acesso clínico. Essa limitação define o alcance do valor demonstrável e a prioridade de evolução.
+
+A análise de mercado aponta contexto digital promissor, mas não prova demanda nem sustentabilidade. O próximo passo é pesquisa com usuários e instituições, seguida de piloto autorizado, revisão de privacidade e confiabilidade operacional. Como limitação deste trabalho, não houve avaliação de uso, segurança independente, integração produtiva ou dados comerciais. O resultado é uma documentação técnica e estratégica de base, não certificação do produto nem avaliação institucional final.
+
+Em relação aos objetivos, foi possível identificar fluxos, dependências, entidades, controles e limites pela implementação e documentação disponíveis. As fontes públicas permitiram formular hipóteses e segmentos, mas não estimar mercado endereçável. A contribuição é estabelecer uma linha de base verificável: o que o sistema faz, o que depende de configuração e o que permanece como proposta.
+
+Como trabalho futuro, recomenda-se começar pela compreensão do usuário e pela definição de responsabilidades entre plataforma e instituição. Em seguida, implementar observabilidade, migrações e testes de isolamento antes de um piloto. Estudos posteriores podem avaliar conclusão de tarefas, tempo de resposta e confiança, com proteção adequada aos participantes. A adoção deve depender de benefício demonstrado e comunicação fiel ao funcionamento.

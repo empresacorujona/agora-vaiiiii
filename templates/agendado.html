@@ -148,9 +148,11 @@
 
     </style>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsivo.css', v=1) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tema-telas.css', v=1) }}">
 </head>
 
-<body>
+<body class="page-agendado">
 {% include '_menu_logado.html' %}
 
 <div class="card">

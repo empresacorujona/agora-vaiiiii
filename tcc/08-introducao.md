@@ -1,0 +1,9 @@
+# 1 INTRODUÇÃO E CONTEXTO
+
+Encontrar informações confiáveis sobre serviços de saúde pode exigir que uma pessoa navegue por fontes diferentes, identifique unidades próximas e confirme diretamente quais serviços estão disponíveis. Uma interface digital pode reduzir parte desse esforço ao reunir informação de localização, seleção de especialidade e registro de uma intenção de atendimento. Essa contribuição é informacional e operacional; não substitui triagem, orientação profissional, regulação pública ou sistemas oficiais de agendamento.
+
+O OwlConvenial é um projeto acadêmico de aplicação web que reúne esses elementos em um único fluxo. Pessoas cadastradas podem buscar hospitais, abrir um formulário com a unidade escolhida, selecionar uma especialidade, data e horário, e consultar seus registros na área do paciente. Há também autenticação com senha e fatores adicionais por e-mail para contas elegíveis, além de uma área de doações.
+
+Este trabalho analisa a implementação existente e situa sua proposta em um cenário de expansão dos serviços digitais. A PNAD Contínua TIC do IBGE informa que 89,2% das pessoas com dez anos ou mais utilizaram a internet em 2024; o celular foi o equipamento predominante entre quem acessou a rede (IBGE, 2025). Esse dado contextualiza o canal móvel, mas não prova demanda pelo produto nem elimina barreiras de conectividade e letramento digital.
+
+O recorte é sociotécnico: considera código, experiência de uso e relações com fornecedores externos. Em serviços ligados à saúde, o significado de termos como “agendamento”, “hospital próximo” e “confirmado” tem consequência prática. A análise distingue resultado técnico de resultado social: um registro no banco não demonstra que a unidade recebeu a solicitação ou que o paciente obteve atendimento. Os capítulos percorrem problema, requisitos, arquitetura, segurança, experiência e mercado antes de sintetizar limites e prioridades.
